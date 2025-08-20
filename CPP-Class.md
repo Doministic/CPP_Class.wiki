@@ -1,0 +1,4 @@
+# Welcome to the CPP_Class - This is where all our documents of projects we create in the class
+
+Each class has its own page on what we are going to learn and will be available to go over whenever needed: 
+1. [](url)
