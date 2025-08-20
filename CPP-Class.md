@@ -1,4 +1,4 @@
 # Welcome to the CPP_Class - This is where all our documents of projects we create in the class
 
 Each class has its own page on what we are going to learn and will be available to go over whenever needed: 
-1. [Binary, Bits, Bytes, and Chars](https://github.com/Doministic/CPP_Class.wiki.git)
+1. [Binary, Bits, Bytes, and Chars](https://github.com/Doministic/CPP_Class/wiki/C----Fundamentals-%E2%80%90-CLASS-1-%E2%80%90-Binary,-Bits,-Bytes,-and-Chars)
