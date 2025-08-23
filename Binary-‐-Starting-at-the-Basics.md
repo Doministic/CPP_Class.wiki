@@ -53,3 +53,42 @@ Translated into a color using RGB: 11011011 = Gainsboro Grey
 Translated into a number: 11011011 = 219
 
 Depending on the context a single set of 8 binary values can change dramatically. 
+
+## Binary - From Computer to Code
+Now in computers binary is used in sets and not as individual components.
+
+The smallest set of binary that we use is called a Bit - which is a single binary value; a single 1 or 0.  Then the next step from a Bit is a Nibble or 4-bits together; 1010.  After a Nibble we get a Byte - 8 Bits in a row: 11001100. 
+
+This is just the start as there are commonly used terms for the number of bits that we want to represent:
+|  # of Bits  | Name of Grouping |
+|:-----------:|:----------------:|
+|   1 - bit   |       bit        |
+|   4 - bits  |      nibble      |
+|   8 - bits  |       byte       |
+|  16 - bits  |       word       |
+|  32 - bits  |      dword       |
+|  64 - bits  |      qword       |
+|   5 - bits  |      nickle      |
+|  10 - bits  |      deckle      |
+
+_note - nickle and deckle are uncommon and are here for historical use._
+
+These terms are also dependent on the context of what we are talking about.  The terms of using bits and bytes could represent architectures of a computer like the x86 or x64 architectures, it can also be a representation of the amount of upload or download speeds on the internets, how much storage a device has, and so much more. 
+
+With all these different terminologies, and even depending about the date we are talking about ( i.e. 1965 vs 1975 ) the size of data could range wildly. 
+
+For this course and going forward we will use the term bit to represent a single 0 or 1, the term nibble to represent 4 bits, and the term byte to represent 8 bits. If there is any other context that will be directly and explicitly stated as such. 
+
+### Bytes by the Unit:
+Bytes represent so many things in our day to day lives, from how much storage our computers and phones can have in persistent (or continuous without change) storage, to the speed at which our internet goes, we have standard metrics that are used.  The most confusing part of this is there are two types of metrics to the Byte used widely: the Decimal Metric (in terms of the "SI" Standard International System of Units) and the Binary Metric (Using the International Electrotechnical Commission "IEC" Standard): 
+
+|-----Decimal (Base 10)-----|---------Binary (Base 2)---------|
+
+|    Value    |  SI  |   Metric   |    Value    |  IEC  |   Metric   |
+|:-----------:|:----:|:----------:|:-----------:|:-----:|:----------:|
+|   $10^0$    |   b  |     bit    |    $2^0$    |   b   |     bit    |
+|   $10^1$    |  dB  |  decabit   |    $2^3$    |   B   |    Byte    |
+|   $1000$    |  kB  |  kilobit   |    $1024$   |  KiB  |  KiloByte  |
+|   $1000^2$  |  MB  |  megabit   |   $1024^2$  |  MiB  |  MegaByte  |
+|   $1000^3$  |  GB  |  gigabit   |   $1024^3$  |  GiB  |  GigaByte  |
+|   $1000^4$  |  TB  |  terabit   |   $1024^4$  |  TiB  |  TeraByte  |
