@@ -86,9 +86,94 @@ Bytes represent so many things in our day to day lives, from how much storage ou
 
 |    Value    |  SI  |   Metric   |    Value    |  IEC  |   Metric   |
 |:-----------:|:----:|:----------:|:-----------:|:-----:|:----------:|
-|   $10^0$    |   b  |     bit    |    $2^0$    |   b   |     bit    |
+|   $10^0$    |   b  |    bit     |    $2^0$    |   b   |     bit    |
 |   $10^1$    |  dB  |  decabit   |    $2^3$    |   B   |    Byte    |
 |   $1000$    |  kB  |  kilobit   |    $1024$   |  KiB  |  KiloByte  |
 |   $1000^2$  |  MB  |  megabit   |   $1024^2$  |  MiB  |  MegaByte  |
 |   $1000^3$  |  GB  |  gigabit   |   $1024^3$  |  GiB  |  GigaByte  |
 |   $1000^4$  |  TB  |  terabit   |   $1024^4$  |  TiB  |  TeraByte  |
+
+In this class we are going to use the Binary version of everything unless explicitly stated. 
+
+### Binary to Decimal Conversion:
+ * Every bit in a byte starts counting from right to left. 
+ * Since bits are a binary expression - each bit is a power of 2 starting at 0
+  * Each bit in an 8 bit expression is either a 1 (on or active) or 0 (off or inactive)
+ * Every bit to the left increases the value by another factor of 2
+  * a 2 bit value could be 11, 10, 01, or 00; in decimal that is 3, 2, 1 or 0
+  * a 3 bit value could be 111, 110, 101, 100, 011, 010, 001, or 000; 7, 6, 5, 4, 3, 2, 1, or 0. 
+
+Using an 8 bit binary expression (equivalent to 1 byte of data) we will go through the binary transformation to decimal:
+```binary
+Value 255 in Binary = 1 1 1 1 1 1 1 1
+```
+Every binary term can be translated to a decimal using $(2^n) - 1$; we subtract 1 at the end because we start counting at 0
+
+8 bits all set to 1 would then be equated as such: $(2^8) - 1 = 255$; Another way of looking at this would be to do the following: 
+$sum_{k=0}^n-1 2^k$
+<details>
+<summary>Graph showing conversion of the Binary: "11111111" to Decimal: "255".</summary> 
+
+```mermaid
+   graph TD;
+   title@{ shape: circle, label: "8 Bit Binary Conversion:"} --> Binary[1 1 1 1 1 1 1];
+    Binary --> A@{ shape: lean-r, label: "1"} --> I{2^7} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> R[1 * 2^7 = 128] -->|\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"};
+    Binary --> B@{ shape: lean-r, label: "1"} --> J{2^6} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> S[1 * 2^6 = 64] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"};
+    Binary --> C@{ shape: lean-r, label: "1"} --> K{2^5} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> T[1 * 2^5 = 32] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"}; 
+    Binary --> D@{ shape: lean-r, label: "1"} --> L{2^4} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> U[1 * 2^4 = 16] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"};
+    Binary --> E@{ shape: lean-r, label: "1"} --> M{2^3} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> V[1 * 2^3 = 8] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"}; 
+    Binary --> F@{ shape: lean-r, label: "1"} --> N{2^2} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> W[1 * 2^2 = 4] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"}; 
+    Binary --> G@{ shape: lean-r, label: "1"} --> O{2^1} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> X[1 * 2^1 = 2] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"}; 
+    Binary --> H@{ shape: lean-r, label: "1"} --> P{2^0} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> Y[1 * 2^0 = 1] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "128 + 64 + 32 + 16 <br> + 8 + 4 + 2 + 1"} --> |=| Total@{ shape: dbl-circ, label: "255"}; 
+```
+</details>
+
+8 bits set as 01101100 would then be equated as such: $(2^8) - (2^7 + 2^4 + 2^1 + 2^0) - 1 = (2^6 + 2^5 + 2^3 + 2^2) = 108$;
+Another way of looking at this would be to do the following: 
+
+<details>
+<summary>Graph showing conversion of the Binary: "01101100" to Decimal: "108".</summary> 
+
+```mermaid
+   graph TD;
+   title@{ shape: circle, label: "8 Bit Binary Conversion:"} --> Binary[0 1 1 0 1 1 0 0];
+    Binary --> A@{ shape: lean-r, label: "0"} --> I{2^7} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> R[0 * 2^7 = 128] -->|\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"};
+    Binary --> B@{ shape: lean-r, label: "1"} --> J{2^6} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> S[1 * 2^6 = 64] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"};
+    Binary --> C@{ shape: lean-r, label: "1"} --> K{2^5} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> T[1 * 2^5 = 32] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"}; 
+    Binary --> D@{ shape: lean-r, label: "0"} --> L{2^4} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> U[0 * 2^4 = 16] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"};
+    Binary --> E@{ shape: lean-r, label: "1"} --> M{2^3} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> V[1 * 2^3 = 8] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"}; 
+    Binary --> F@{ shape: lean-r, label: "1"} --> N{2^2} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> W[1 * 2^2 = 4] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"}; 
+    Binary --> G@{ shape: lean-r, label: "0"} --> O{2^1} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> X[0 * 2^1 = 2] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"}; 
+    Binary --> H@{ shape: lean-r, label: "0"} --> P{2^0} -->|Multiply by| Q@{ shape: lean-l, label: "Bit Value (0 or 1)"} --> Y[0 * 2^0 = 1] --> |\+| Z@{ shape: braces, label: "Sum of each bit:"} --> sum@{ shape: processes, label: "64 + 32 + 8 + 4"} --> |=| Total@{ shape: dbl-circ, label: "108"}; 
+```
+</details>
+
+### Binary to Hexadecimal Conversion:
+The conversion from base 2 to base 16 is a little different.  Since Hexadecimal is base 16 we need to use 4-bits (a nibble) to create 1 hex-character.  
+In hexadecimal the values are 0 through 9, A, B, C, D, E, and F.  A through F can be thought of as the decimal equivalent of 10 to 15.  This means we can look at binary to Hex through the following lens:
+
+|  Binary  |  Decimal  |  Hex  |
+|:--------:|:---------:|:-----:|
+|   0000   |     0     |   0   |
+|   0001   |     1     |   1   |
+|   0010   |     2     |   2   |
+|   0011   |     3     |   3   |
+|   0100   |     4     |   4   |
+|   0101   |     5     |   5   |
+|   0110   |     6     |   6   |
+|   0111   |     7     |   7   |
+|   1000   |     8     |   8   |
+|   1001   |     9     |   9   |
+|   1010   |    10     |   A   |
+|   1001   |    11     |   B   |
+|   1100   |    12     |   C   |
+|   1101   |    13     |   D   |
+|   1110   |    14     |   E   |
+|   1111   |    15     |   F   |
+
+Now instead of staring at 16 binary digits, we can think in 4 hex digits. Programmers love hex because:
+* It compresses binary into something compact but still directly tied to the underlying bit structure.
+* Memory addresses, machine instructions, and color codes are naturally byte-sized (8 bits), and two hex digits = 1 byte.
+* Debugging low-level stuff (assembly, memory dumps, networking packets) is humanly possible only if you use hex instead of raw binary.
+
+__So hex is basically “human-friendly binary.”__
