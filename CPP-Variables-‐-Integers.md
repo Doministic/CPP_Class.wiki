@@ -7,7 +7,7 @@ An integer can represent just about anything in an application from health, to l
 
 Integers represent limitless items in programs and understanding them we have to go back to Middle School Math and the number line. 
 
-<details><source>Binary and Decimal relationship</source>
+<details><summary>Binary and Decimal relationship</summary>
 When looking at binary, we start counting from the right of the bits, so `0 0 0 0` would be 0, then we increment the bits in order from right to left. 
 
 `0001` is 1 since this is binary each value represented is 2^n * the value of that bit. So if a bit is 0 we do not count that bit and if a bit is 1 we increment our count by the number of bits starting from o. 
